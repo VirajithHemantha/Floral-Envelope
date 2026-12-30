@@ -2,14 +2,13 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, MotionConfig } from "framer-motion";
-import { Cinzel, EB_Garamond, Pinyon_Script } from "next/font/google";
+import { EB_Garamond, Pinyon_Script } from "next/font/google";
 import { INVITATION as wedding } from "./invitation";
 import ReplyCard from "./ReplyCard";
 import css from "./letter.module.css";
 
 const garamond = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-text" });
 const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script" });
-const cinzel = Cinzel({ subsets: ["latin"], weight: "500", variable: "--font-seal" });
 
 /* 0 = sealed, 1 = flap lifting, 2 = letter sliding out, 3 = letter unfolded into the page */
 type Stage = 0 | 1 | 2 | 3;
@@ -76,23 +75,6 @@ function Countdown() {
   </div>;
 }
 
-function Seal() {
-  return <svg viewBox="0 0 120 120" aria-hidden="true">
-    <defs>
-      <radialGradient id="wax" cx=".36" cy=".3" r=".8">
-        <stop stopColor="#c55a62" /><stop offset=".55" stopColor="#a03743" /><stop offset="1" stopColor="#7c2531" />
-      </radialGradient>
-    </defs>
-    <path fill="url(#wax)" d="M60 4c12-1 17 6 27 10s18 7 21 18 7 17 7 28-3 18-9 27-10 17-21 21-15 8-26 8-18-3-28-8S15 99 11 88 4 70 5 59s2-19 9-28S28 17 38 12 50 5 60 4Z" />
-    <circle cx="60" cy="60" r="41" fill="none" stroke="#6d1f2b" strokeOpacity=".55" strokeWidth="3" />
-    <circle cx="60" cy="61.5" r="41" fill="none" stroke="#e59a9a" strokeOpacity=".5" strokeWidth="1" />
-    {/* pressed into the wax: a shadow just above the letters, light on them */}
-    {["#6d1f2b", "#fbe3da"].map((fill, i) => <text key={fill} x="60" y={71 + i * 1.4} textAnchor="middle" fill={fill}>
-      {couple.first[0]}<tspan fontSize="17" dx="2" dy="-3">&amp;</tspan><tspan dx="2" dy="3">{couple.second[0]}</tspan>
-    </text>)}
-  </svg>;
-}
-
 export default function LetterInvitation() {
   const [stage, setStage] = useState<Stage>(0);
   const [guest, setGuest] = useState("");
@@ -122,7 +104,7 @@ export default function LetterInvitation() {
   const out = stage >= 2;
   const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${venue.name}, ${venue.country}`);
 
-  return <MotionConfig reducedMotion="user"><main className={`${css.scene} ${garamond.variable} ${pinyon.variable} ${cinzel.variable}`}>
+  return <MotionConfig reducedMotion="user"><main className={`${css.scene} ${garamond.variable} ${pinyon.variable}`}>
     <div className={css.desk} inert={stage === 3}>
       <motion.div className={css.greeting} animate={{ opacity: opened ? 0 : 1 }} transition={{ duration: 0.5 }}>
         <p className={css.script}>{guest ? `Dear ${guest},` : "Dear friends,"}</p>
@@ -135,7 +117,7 @@ export default function LetterInvitation() {
         animate={{ y: opened ? "24%" : "0%" }}
         transition={{ duration: 1.2, ease: EASE }}
       >
-        <div className={css.inside} />
+        <img className={css.inside} src="/images/envelope-inside.webp" alt="" draggable={false} />
         <motion.div
           className={css.flap}
           style={{ originY: 0, transformPerspective: 1300 }}
@@ -143,8 +125,8 @@ export default function LetterInvitation() {
           animate={{ rotateX: opened ? 180 : 0, zIndex: opened ? 1 : 5 }}
           transition={{ duration: 1.1, delay: 0.25, ease: EASE, zIndex: { delay: 0.8, duration: 0 } }}
         >
-          <div className={css.flapFront} />
-          <div className={css.flapLining} />
+          <img className={css.flapFront} src="/images/envelope-flap.webp" alt="" draggable={false} />
+          <img className={css.flapLining} src="/images/envelope-flap-lining.webp" alt="" draggable={false} />
         </motion.div>
         <motion.div
           ref={letter}
@@ -155,17 +137,7 @@ export default function LetterInvitation() {
         >
           <p className={css.script}>{couple.first} &amp; {couple.second}</p>
         </motion.div>
-        <svg className={css.pocket} viewBox="0 0 300 204" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0 L156 112 L0 204Z" fill="#2c5045" />
-          <path d="M300 0 L144 112 L300 204Z" fill="#294b41" />
-          <path d="M0 204 L141 97 Q150 90 159 97 L300 204Z" fill="#315a4d" />
-        </svg>
-        <motion.div
-          className={css.seal}
-          initial={false}
-          animate={{ opacity: opened ? 0 : 1, scale: opened ? 1.25 : 1 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-        ><Seal /></motion.div>
+        <img className={css.pocket} src="/images/envelope-pocket.webp" alt="" draggable={false} />
       </motion.div>
 
       <motion.button

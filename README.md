@@ -1,6 +1,6 @@
 # Floral Envelope
 
-An English wedding invitation website. A sealed envelope opens to a floral lining, and the letter inside unfolds into the invitation: the couple, a calendar and countdown, families, venue, programme and an RSVP card.
+An English wedding invitation website. A blush and gold envelope opens to a floral lining, and the letter inside unfolds into the invitation: the couple, a calendar and countdown, families, venue, programme and an RSVP card.
 
 - `npm install`, then `npm run dev` to run it locally. The invitation is at `/` and `/2`.
 - `npm run build` and `npm start` build it and serve the result.
