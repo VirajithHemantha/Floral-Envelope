@@ -1,0 +1,201 @@
+.scene {
+  --green: #2c5045;
+  --rose: #a03743;
+  --paper: #fdfaf4;
+  --ink: #2f3f39;
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 45%, #e9eee6, #cfd9cd);
+  font: 400 19px/1.6 var(--font-text), Georgia, serif;
+  text-align: center;
+}
+.scene button, .scene input, .scene select { font-family: inherit !important }
+.script { font-family: var(--font-script), cursive; font-weight: 400; line-height: 1.15 }
+
+/* ---------- the envelope ---------- */
+.desk {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.greeting { padding: 0 20px }
+.greeting .script { font-size: 42px; color: var(--green) }
+.greeting p + p { font-size: 20px; font-style: italic }
+
+.envelope {
+  --w: min(88vw, 480px, 62svh);
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * .68);
+  cursor: pointer;
+  filter: drop-shadow(0 22px 26px #1c352d47);
+}
+.inside, .flapLining::before { background: #f3d9cd url('/images/floral-lining.webp') center 40% / 44% auto }
+.inside { position: absolute; inset: 0 2px 2px; box-shadow: inset 0 14px 30px #4a231c3d }
+.flap { position: absolute; inset: 0 0 auto; height: 66%; transform-style: preserve-3d }
+.flapFront, .flapLining {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 53% 96%, 51.5% 99%, 50% 100%, 48.5% 99%, 47% 96%);
+  backface-visibility: hidden;
+}
+.flapFront { background: linear-gradient(#2a4c41, #3a6557) }
+/* the back of the flap: drawn tip-up, because it is seen once the flap has turned over */
+.flapLining {
+  transform: rotateX(180deg);
+  background: #24443a;
+  clip-path: polygon(0 100%, 100% 100%, 53% 4%, 51.5% 1%, 50% 0, 48.5% 1%, 47% 4%);
+}
+.flapLining::before { content: ""; position: absolute; inset: 0; clip-path: polygon(5% 100%, 95% 100%, 50% 8%) }
+.letter {
+  position: absolute;
+  z-index: 3;
+  inset: 6% 5% 4%;
+  display: grid;
+  place-items: start center;
+  padding-top: 9%;
+  background: var(--paper);
+  box-shadow: 0 2px 10px #1c352d3d;
+}
+.letter .script { font-size: calc(var(--w) * .1); color: var(--rose) }
+.pocket { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.pocket path { filter: drop-shadow(0 -1px 2px #12251f66) }
+.seal { position: absolute; z-index: 6; left: 50%; top: 66%; width: 23%; margin: -11.5% 0 0 -11.5%; filter: drop-shadow(0 3px 4px #12251f80) }
+.seal svg { display: block; width: 100% }
+.seal text { font-family: var(--font-seal), serif; font-size: 31px; font-weight: 500 }
+
+.button {
+  display: inline-block;
+  padding: 11px 30px 12px;
+  border-radius: 3px;
+  background: var(--rose);
+  color: #fff8f3;
+  font-size: 19px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background .25s;
+}
+.button:hover { background: #842a36 }
+.button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px }
+
+/* ---------- the letter, unfolded ---------- */
+.page { position: absolute; inset: 0; overflow: hidden auto; outline: none }
+.paper { position: relative; max-width: 560px; margin: auto; background: var(--paper); box-shadow: 0 0 40px #1c352d2e; overflow: hidden }
+.paper section { padding: 68px 32px }
+.paper h2 { font-size: 30px; font-weight: 400; line-height: 1.25; color: var(--green) }
+.paper h2.script { font-size: clamp(44px, 14vw, 54px); color: var(--rose) }
+
+/* first screen: the names above, the couple standing among the flowers below */
+.head {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 11svh 20px 0;
+  overflow: hidden;
+}
+.head p { position: relative; z-index: 1; font-size: 27px; line-height: 1.3; font-style: italic; color: var(--green) }
+.head h1 { position: relative; z-index: 1; margin-top: 1.6svh; font-size: min(22vw, 11.5svh, 112px); line-height: .95; color: var(--rose) }
+.head h1 span { display: block; font-size: .5em; line-height: 1.05; color: var(--green) }
+/* a pale sun rises behind them from the foot of the page */
+.garden { position: relative; margin-top: auto; padding-top: 3svh }
+.garden::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14svh;
+  width: min(56svh, 118vw);
+  aspect-ratio: 1;
+  translate: -50%;
+  border-radius: 50%;
+  background: linear-gradient(#f9ddd2, #fdf1ea 75%);
+}
+.garden img { position: relative; width: auto; height: min(43svh, 88vw); margin-bottom: 1.5svh }
+.flowers { position: absolute; top: 0; right: 0; width: min(42%, 27svh) }
+.garden ~ .flowers { top: auto; bottom: 0; width: min(39%, 25svh); scale: 1 -1 }
+.garden ~ .flowers + .flowers { right: auto; left: 0; scale: -1 -1 }
+/* a new colour here, so the flowers end on a clean edge */
+.paper .head + section { background: #eaf0e7 }
+
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); max-width: 380px; margin: 26px auto 0; font-size: 20px; line-height: 44px; font-variant-numeric: lining-nums }
+.calendar b { font-weight: 400; font-style: italic; color: var(--green); border-bottom: 1px solid #2c504540; margin-bottom: 6px }
+.calendar strong { position: relative; font-weight: 500; color: var(--rose) }
+.calendar svg { position: absolute; left: 50%; top: 50%; width: 52px; margin: -26px; overflow: visible }
+.calendar path { fill: none; stroke: var(--rose); stroke-width: 2.4; stroke-linecap: round }
+.countdown { display: flex; justify-content: space-between; max-width: 340px; margin: 44px auto 0; font-size: 17px; font-style: italic }
+.countdown strong { display: block; min-width: 2ch; font-size: 40px; font-style: normal; font-weight: 400; line-height: 1.1; color: var(--green); font-variant-numeric: lining-nums tabular-nums }
+
+.paper .families { display: grid; gap: 44px }
+.families p { font-size: 20px; line-height: 1.5 }
+.families em { color: var(--green) }
+
+/* the venue, written on a postcard */
+.postcard {
+  position: relative;
+  padding: 26px 24px 28px;
+  background: #fffdf9;
+  box-shadow: 0 1px 3px #1c352d40, 0 16px 34px -10px #1c352d47;
+  text-align: left;
+  rotate: -1.2deg;
+}
+.stamp {
+  float: right;
+  width: 92px;
+  padding: 7px;
+  background: #fff;
+  filter: drop-shadow(0 1px 2px #1c352d59);
+  /* holes along the edge only: the picture area stays solid */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle at 50% 50%, #0000 2.6px, #000 3px) -4.6px -4.6px / 9.2px 9.2px;
+  mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle at 50% 50%, #0000 2.6px, #000 3px) -4.6px -4.6px / 9.2px 9.2px;
+}
+.stamp div { display: grid; align-items: end; aspect-ratio: 4 / 5; background: #dbe6d8 url('/images/44.png') right top / 118% auto no-repeat }
+.stamp span { font-size: 15px; text-align: center; color: var(--green) }
+.postmark { position: absolute; right: 48px; top: 86px; width: 112px; overflow: visible; rotate: -9deg; opacity: .62 }
+.postmark circle, .postmark path { fill: none; stroke: var(--ink); stroke-width: 1.3 }
+.postmark text { font-size: 10.5px; text-anchor: middle; fill: var(--ink) }
+.paper .postcard h2 { max-width: 8ch; font-size: 28px; line-height: 1.15 }
+.postcard address { clear: both; padding-top: 26px; font-style: normal; font-size: 22px }
+.postcard address span { display: block; padding: 6px 0 3px; border-bottom: 1px solid #2c504547 }
+.postcard .button { margin-top: 24px }
+
+.programme { max-width: 400px; margin: 26px auto 0; padding: 0; list-style: none }
+.programme li { display: flex; align-items: baseline; gap: 8px; padding: 9px 0; font-size: 20px; text-align: left }
+.programme i { flex: 1; min-width: 14px; border-bottom: 2px dotted #2c504566 }
+.programme time { color: var(--rose); font-variant-numeric: lining-nums tabular-nums }
+
+/* the reply card, cut along a perforated edge */
+.paper .reply { padding: 64px 22px 0; background: linear-gradient(#315a4d, #234338) }
+.replyCard {
+  padding: 44px 26px 38px;
+  background: var(--paper);
+  -webkit-mask: radial-gradient(circle at 50% 0, #0000 5px, #000 5.5px) 0 0 / 18px 100%;
+  mask: radial-gradient(circle at 50% 0, #0000 5px, #000 5.5px) 0 0 / 18px 100%;
+}
+.form { display: grid; gap: 24px; margin-top: 22px; text-align: left }
+.form > label { display: grid; font-size: 18px; font-style: italic; color: var(--green) }
+.form > label input, .form select { padding: 6px 0; border: 0; border-bottom: 1px solid #2c504580; border-radius: 0; background: none; font-size: 21px; font-style: normal; color: var(--ink) }
+.form > label input:focus, .form select:focus { outline: none; border-color: var(--rose); box-shadow: 0 1px 0 var(--rose) }
+.form legend { margin-bottom: 4px; font-size: 18px; font-style: italic; color: var(--green) }
+.form fieldset label { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 20px; cursor: pointer }
+.form [type=radio] { width: 20px; height: 20px; accent-color: var(--rose) }
+.form .button { justify-self: center }
+.error { color: #8d1f2c; font-size: 18px; line-height: 1.4 }
+.thanks { margin-top: 20px; font-size: 20px }
+.thanks .script { display: block; font-size: 48px; color: var(--green) }
+
+.reply footer { padding: 44px 6px 30px; color: #d5e2d6; font-size: 16px; text-wrap: balance }
+.reply footer a { color: #fff; text-decoration: underline; text-underline-offset: 4px }
+.reply footer a:hover { color: #f3d9cd }
+
+@media (min-width: 600px) {
+  .paper section { padding-inline: 64px }
+  .paper .families { grid-template-columns: 1fr 1fr }
+  .paper .reply { padding-inline: 64px }
+}
